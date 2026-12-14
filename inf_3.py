@@ -1,4 +1,5 @@
 class MooreMashine:
+    money={1,2,5}
     def __init__(self, price):
         self.N=price
         self.S=0
@@ -11,6 +12,9 @@ class MooreMashine:
         elif self.state=="Sdacha":
             return "Выдача сдачи"
     def coin(self,X):
+        if X not in money:
+            print("недопустимый номинал!")
+            return
         if self.state=="Waiting":
             if self.S+X<self.N:
                 self.S += X
