@@ -20,6 +20,7 @@ class Tirungmashine:
                 else:
                     self.state='stop'
             elif self.state=='q1':
+                self.lenta[self.head]=' '
                 self.head+=1
                 if self.sum>=self.N:
                     self.lenta[self.head]='Y'
@@ -30,7 +31,7 @@ class Tirungmashine:
                     self.lenta[self.head]='N'
                     self.lenta[self.head+1]='O'
                 self.state='stop'
-        print(f"конечное состояние{''.join(self.lenta).strip()}")
+        print(f"конечное состояние {''.join(self.lenta).strip()}")
         print(f"Внесенная сумма:{self.sum} Сдача: {max(self.sum-self.N,0)}")
 Tirungmashine("125",5).process()
 Tirungmashine("12",10).process()
